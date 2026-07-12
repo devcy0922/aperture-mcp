@@ -1,10 +1,10 @@
 # Aperture-MCP
 
-Aperture-MCP is a secure proxy wrapper placed between an MCP client and an MCP server. It intercepts `tools/call` JSON-RPC requests, queries a policy gateway for risk scores, and blocks high-risk tool calls dynamically by returning JSON-RPC error payloads.
+Aperture-MCP는 MCP 클라이언트와 실제 MCP 서버 프로세스 사이에 배치되는 보안 프록시 래퍼입니다. 에이전트의 `tools/call` JSON-RPC 요청을 가로채고 정책 게이트웨이(/decide)에 위험도 판정을 의뢰하여, 고위험 동작을 차단하고 JSON-RPC 에러 페이로드를 클라이언트에 반환합니다.
 
-## Deployment
+## 시스템 아키텍처
 
-Aperture-MCP wraps stdio-based MCP servers. The proxy spawns the target MCP server as a child process and intercepts stdout/stdin line-by-line.
+Aperture-MCP는 stdin/stdout 기반의 MCP 서버 프로세스를 자식 프로세스로 띄워 모든 입출력 스트림을 라인 단위로 중계 및 검증합니다.
 
 ```
 MCP Client ---> Aperture-MCP ---> Policy Gateway (/decide)
@@ -12,14 +12,14 @@ MCP Client ---> Aperture-MCP ---> Policy Gateway (/decide)
                     +---> Target MCP Server (Child Process)
 ```
 
-## Usage
+## 사용법
 
 ```bash
-# Basic run wrapping a target server
+# 타깃 MCP 서버 명령 앞에 프록시를 래퍼로 씌워 실행
 aperture-mcp -- /path/to/target-mcp-server --arg1 value1
 ```
 
-## Environment Variables
+## 환경 변수 설정
 
-- `AEGIS_ROUTER_DECIDE_URL`: URL to query policy evaluations (Default: `http://localhost:15000/decide`).
-- `AEGIS_BLOCK_ON_RISK`: If set to `true`, halts tool calls flagged with `approval_required=true` by returning a JSON-RPC error code `-32603`.
+- `AEGIS_ROUTER_DECIDE_URL`: 도구 실행 정책을 평가할 라우터 API 주소 (기본값: `http://localhost:15000/decide`).
+- `AEGIS_BLOCK_ON_RISK`: `true`로 설정 시, `approval_required=true` 판정을 받은 요청에 대해 자식 프로세스로 전달하지 않고 즉시 JSON-RPC 에러 코드 `-32603`을 반환하고 차단.
