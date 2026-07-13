@@ -63,9 +63,11 @@ async fn main() -> anyhow::Result<()> {
     let mut parent_stdout = tokio::io::stdout();
 
     // 환경 변수 설정 로드
-    let decide_url = env::var("AEGIS_ROUTER_DECIDE_URL")
+    let decide_url = env::var("GOVAIL_ROUTER_DECIDE_URL")
+        .or_else(|_| env::var("AEGIS_ROUTER_DECIDE_URL"))
         .unwrap_or_else(|_| "http://localhost:15000/decide".to_string());
-    let block_on_risk = env::var("AEGIS_BLOCK_ON_RISK")
+    let block_on_risk = env::var("GOVAIL_BLOCK_ON_RISK")
+        .or_else(|_| env::var("AEGIS_BLOCK_ON_RISK"))
         .map(|v| matches!(v.to_lowercase().as_str(), "1" | "true" | "yes" | "on"))
         .unwrap_or(false);
 
