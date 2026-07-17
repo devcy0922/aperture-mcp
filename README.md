@@ -34,7 +34,7 @@ aperture-mcp -- /path/to/target-mcp-server --arg1 value1
 본 프록시 래퍼의 입출력 중계 오버헤드 측정 결과는 다음과 같습니다. (상세 측정 방법은 `make test` 통합 검증 스케줄러 참조)
 
 ### 테스트 환경
-- **CPU**: Apple M1 Max (10 Core, 8 Performance / 2 Efficiency)
+- **실행 경계**: 격리된 ARM64 개발 환경
 - **OS**: macOS Sonoma (14.6)
 - **측정 방법**: 가상 JSON-RPC 입력에 대한 입출력 처리 시간 측정
 
